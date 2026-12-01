@@ -1,7 +1,8 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
 // Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
-// principali (PanoramicaOggi su "/" e BachecaTurni su "/turni" dalla cartella pages).
+// principali (PanoramicaOggi su "/", BachecaTurni su "/turni" e
+// GrigliaMenuSettimanale su "/menu").
 // ============================================================================
 
 import { Routes, Route, Link } from "react-router-dom";
@@ -11,8 +12,9 @@ import BarraNavigazione from "./components/BarraNavigazione";
 import MessaggioStato from "./components/MessaggioStato";
 import PanoramicaOggi from "./pages/PanoramicaOggi";
 import BachecaTurni from "./pages/BachecaTurni";
+import GrigliaMenuSettimanale from "./pages/GrigliaMenuSettimanale";
 
-// Segnaposto temporaneo per le rotte dei blocchi successivi (/menu, /spese, /bambini)
+// Segnaposto temporaneo per le rotte dei blocchi successivi (/spese, /bambini)
 function SezioneInArrivo({ titoloSezione, percorsoRotta }) {
   return (
     <div className="card border-0 shadow-sm">
@@ -69,15 +71,7 @@ function ContenutoApplicazione() {
           <Routes>
             <Route path="/" element={<PanoramicaOggi />} />
             <Route path="/turni" element={<BachecaTurni />} />
-            <Route
-              path="/menu"
-              element={
-                <SezioneInArrivo
-                  titoloSezione="Menu Settimanale"
-                  percorsoRotta="/menu"
-                />
-              }
-            />
+            <Route path="/menu" element={<GrigliaMenuSettimanale />} />
             <Route
               path="/spese"
               element={
