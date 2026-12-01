@@ -1,143 +1,144 @@
 {
-    "turniDomestici": [
-        {
-            "id": "1",
-            "titolo": "Fare la spesa settimanale e acqua",
-            "data": "2026-12-01",
-            "assegnatoA": "Papà",
-            "stato": "da fare"
-        },
-        {
-            "id": "2",
-            "titolo": "Preparare zaini e merende per domani",
-            "data": "2026-12-01",
-            "assegnatoA": "Mamma",
-            "stato": "da fare"
-        },
-        {
-            "id": "3",
-            "titolo": "Stendere lavatrice colorati",
-            "data": "2026-12-01",
-            "assegnatoA": "Papà",
-            "stato": "completato"
-        },
-        {
-            "id": "4",
-            "titolo": "Riordinare giochi in cameretta",
-            "data": "2026-12-02",
-            "assegnatoA": "Bambini",
-            "stato": "da fare"
-        }
-    ],
-    "menuSettimanale": [
-        {
-            "id": "1",
-            "giorno": "Lunedì",
-            "pranzo": "Pasta al pomodoro fresco e basilico",
-            "cena": "Petto di pollo alla piastra con zucchine",
-            "noteIngredienti": "Verificare scorta di passata di pomodoro e zucchine"
-        },
-        {
-            "id": "2",
-            "giorno": "Martedì",
-            "pranzo": "Risotto alla zucca",
-            "cena": "Frittata al forno con spinaci e pane integrale",
-            "noteIngredienti": "Servono uova fresche e spinaci"
-        },
-        {
-            "id": "3",
-            "giorno": "Mercoledì",
-            "pranzo": "Pasta e lenticchie",
-            "cena": "Merluzzo al forno con patate",
-            "noteIngredienti": "Scongelare il pesce al mattino"
-        },
-        {
-            "id": "4",
-            "giorno": "Giovedì",
-            "pranzo": "Gnocchi al pesto",
-            "cena": "Vellutata di verdure con crostini",
-            "noteIngredienti": "Carote, patate, porri e parmigiano"
-        },
-        {
-            "id": "5",
-            "giorno": "Venerdì",
-            "pranzo": "Pasta con tonno e olive",
-            "cena": "Pizza fatta in casa",
-            "noteIngredienti": "Farina, lievito, mozzarella e origano"
-        },
-        {
-            "id": "6",
-            "giorno": "Sabato",
-            "pranzo": "Lasagna al forno",
-            "cena": "Tagliere di formaggi, prosciutto e verdura cruda",
-            "noteIngredienti": "Preparare besciamella al mattino"
-        },
-        {
-            "id": "7",
-            "giorno": "Domenica",
-            "pranzo": "Pasta al forno della domenica e arrosto",
-            "cena": "Brodo leggero o minestrina",
-            "noteIngredienti": "Spesa completa entro sabato mattina"
-        }
-    ],
-    "speseRicorrenti": [
-        {
-            "id": "1",
-            "voce": "Affitto / Mutuo Casa",
-            "importo": 650.00,
-            "scadenzaGiorno": 5,
-            "categoria": "Casa",
-            "pagato": true
-        },
-        {
-            "id": "2",
-            "voce": "Bolletta Luce e Gas",
-            "importo": 145.50,
-            "scadenzaGiorno": 15,
-            "categoria": "Utenze",
-            "pagato": false
-        },
-        {
-            "id": "3",
-            "voce": "Fibra Internet Casa + SIM",
-            "importo": 34.90,
-            "scadenzaGiorno": 18,
-            "categoria": "Utenze",
-            "pagato": false
-        },
-        {
-            "id": "4",
-            "voce": "Mensa e quota scolastica",
-            "importo": 68.00,
-            "scadenzaGiorno": 25,
-            "categoria": "Scuola",
-            "pagato": false
-        }
-    ],
-    "attivitaBambini": [
-        {
-            "id": "1",
-            "bambino": "Bianca",
-            "attivita": "Scuola dell'Infanzia - Laboratorio creativo",
-            "giorniOrari": "Lunedì e Mercoledì · 08:30 - 13:30",
-            "occorrente": "Grembiulino pulito, borraccia e cambio nello zaino",
-            "note": "Portare fogli colorati mercoledì mattina"
-        },
-        {
-            "id": "2",
-            "bambino": "Bianca",
-            "attivita": "Giocomotricità",
-            "giorniOrari": "Venerdì · 16:30 - 17:30",
-            "occorrente": "Tuta comoda, calzini antiscivolo e bottiglietta d'acqua",
-            "note": "Arrivare 10 minuti prima per il cambio scarpe"
-        },
-        {
-            "id": "3",
-            "bambino": "Alex",
-            "attivita": "Controllo pediatrico e routine pomeridiana",
-            "giorniOrari": "Giovedì · 10:30",
-            "occorrente": "Libretto pediatrico, pannolini, salviette e body di ricambio",
-            "note": "Segnare orario poppata prima di uscire"
-        }
-    ]
+  "turniDomestici": [
+    {
+      "id": "1",
+      "titolo": "Fare la spesa settimanale e acqua",
+      "data": "2026-12-01",
+      "assegnatoA": "Papà",
+      "stato": "da fare"
+    },
+    {
+      "id": "2",
+      "titolo": "Preparare zaini e merende per domani",
+      "data": "2026-12-01",
+      "assegnatoA": "Mamma",
+      "stato": "da fare"
+    },
+    {
+      "id": "3",
+      "titolo": "Stendere lavatrice colorati",
+      "data": "2026-12-01",
+      "assegnatoA": "Papà",
+      "stato": "completato"
+    },
+    {
+      "id": "4",
+      "titolo": "Riordinare giochi in cameretta",
+      "data": "2026-12-02",
+      "assegnatoA": "Bambini",
+      "stato": "da fare"
+    }
+  ],
+  "menuSettimanale": [
+    {
+      "id": "1",
+      "giorno": "Lunedì",
+      "pranzo": "Pasta al pomodoro fresco e basilico",
+      "cena": "Petto di pollo alla piastra con zucchine",
+      "noteIngredienti": "Verificare scorta di passata di pomodoro e zucchine"
+    },
+    {
+      "id": "2",
+      "giorno": "Martedì",
+      "pranzo": "Risotto alla zucca",
+      "cena": "Frittata al forno con spinaci e pane integrale",
+      "noteIngredienti": "Servono uova fresche e spinaci"
+    },
+    {
+      "id": "3",
+      "giorno": "Mercoledì",
+      "pranzo": "Pasta e lenticchie",
+      "cena": "Merluzzo al forno con patate",
+      "noteIngredienti": "Scongelare il pesce al mattino"
+    },
+    {
+      "id": "4",
+      "giorno": "Giovedì",
+      "pranzo": "Gnocchi al pesto",
+      "cena": "Vellutata di verdure con crostini",
+      "noteIngredienti": "Carote, patate, porri e parmigiano"
+    },
+    {
+      "id": "5",
+      "giorno": "Venerdì",
+      "pranzo": "Pasta con tonno e olive",
+      "cena": "Pizza fatta in casa",
+      "noteIngredienti": "Farina, lievito, mozzarella e origano"
+    },
+    {
+      "id": "6",
+      "giorno": "Sabato",
+      "pranzo": "Lasagna al forno",
+      "cena": "Tagliere di formaggi, prosciutto e verdura cruda",
+      "noteIngredienti": "Preparare besciamella al mattino"
+    },
+    {
+      "id": "7",
+      "giorno": "Domenica",
+      "pranzo": "Pasta al forno della domenica e arrosto",
+      "cena": "Brodo leggero o minestrina",
+      "noteIngredienti": "Spesa completa entro sabato mattina"
+    }
+  ],
+  "speseRicorrenti": [
+    {
+      "id": "1",
+      "voce": "Affitto / Mutuo Casa",
+      "importo": 650,
+      "scadenzaGiorno": 5,
+      "categoria": "Casa",
+      "pagato": true
+    },
+    {
+      "id": "2",
+      "voce": "Bolletta Luce e Gas",
+      "importo": 145.5,
+      "scadenzaGiorno": 15,
+      "categoria": "Utenze",
+      "pagato": false
+    },
+    {
+      "id": "3",
+      "voce": "Fibra Internet Casa + SIM",
+      "importo": 34.9,
+      "scadenzaGiorno": 18,
+      "categoria": "Utenze",
+      "pagato": false
+    },
+    {
+      "id": "4",
+      "voce": "Mensa e quota scolastica",
+      "importo": 68,
+      "scadenzaGiorno": 25,
+      "categoria": "Scuola",
+      "pagato": false
+    }
+  ],
+  "attivitaBambini": [
+    {
+      "id": "1",
+      "bambino": "Bianca",
+      "attivita": "Scuola dell'Infanzia - Laboratorio creativo",
+      "giorniOrari": "Lunedì e Mercoledì · 08:30 - 13:30",
+      "occorrente": "Grembiulino pulito, borraccia e cambio nello zaino",
+      "note": "Portare fogli colorati mercoledì mattina"
+    },
+    {
+      "id": "2",
+      "bambino": "Bianca",
+      "attivita": "Giocomotricità",
+      "giorniOrari": "Venerdì · 16:30 - 17:30",
+      "occorrente": "Tuta comoda, calzini antiscivolo e bottiglietta d'acqua",
+      "note": "Arrivare 10 minuti prima per il cambio scarpe"
+    },
+    {
+      "id": "3",
+      "bambino": "Alex",
+      "attivita": "Controllo pediatrico e routine pomeridiana",
+      "giorniOrari": "Giovedì · 10:30",
+      "occorrente": "Libretto pediatrico, pannolini, salviette e body di ricambio",
+      "note": "Segnare orario poppata prima di uscire"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,57 +1,30 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
-// Avvolge l'applicazione nel FornitoreContestoFamiglia, gestisce gli stati
-// globali di caricamento/errore/conferma e definisce le rotte principali.
+// Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
+// principali (con PanoramicaOggi sulla rotta "/" e segnaposti temporanei per
+// le sezioni successive).
 // ============================================================================
 
 import { Routes, Route, Link } from "react-router-dom";
 import { FornitoreContestoFamiglia } from "./context/ContestoFamiglia";
 import { useContestoFamiglia } from "./context/accessoContestoFamiglia";
+import BarraNavigazione from "./components/BarraNavigazione";
+import MessaggioStato from "./components/MessaggioStato";
+import PanoramicaOggi from "./components/PanoramicaOggi";
 
-// Segnaposto temporaneo in attesa dei componenti completi del Blocco 3 e oltre
-function VistaInizialeTemporanea() {
-  const { turniDomestici, menuSettimanale, speseRicorrenti, attivitaBambini } =
-    useContestoFamiglia();
-
+// Segnaposto temporaneo per le rotte che completeremo nei blocchi successivi
+function SezioneInArrivo({ titoloSezione, percorsoRotta }) {
   return (
     <div className="card border-0 shadow-sm">
       <div className="card-body p-4">
-        <h1 className="h4 fw-bold mb-2">
-          Pianificatore Familiare — Contesto attivo
-        </h1>
+        <span className="badge text-bg-secondary mb-2">{percorsoRotta}</span>
+        <h1 className="h4 fw-bold mb-2">{titoloSezione}</h1>
         <p className="text-muted mb-3">
-          Il contesto globale è collegato a <code>json-server</code>. I dati
-          caricati sono:
+          Modulo in preparazione nei prossimi blocchi di sviluppo.
         </p>
-        <ul className="list-group list-group-flush mb-3">
-          <li className="list-group-item px-0">
-            Turni domestici: <strong>{turniDomestici.length}</strong>
-          </li>
-          <li className="list-group-item px-0">
-            Giorni nel menu settimanale:{" "}
-            <strong>{menuSettimanale.length}</strong>
-          </li>
-          <li className="list-group-item px-0">
-            Spese ricorrenti: <strong>{speseRicorrenti.length}</strong>
-          </li>
-          <li className="list-group-item px-0">
-            Attività bambini: <strong>{attivitaBambini.length}</strong>
-          </li>
-        </ul>
-        <div className="d-flex flex-wrap gap-2">
-          <Link to="/turni" className="btn btn-sm btn-outline-primary">
-            Rotta /turni
-          </Link>
-          <Link to="/menu" className="btn btn-sm btn-outline-primary">
-            Rotta /menu
-          </Link>
-          <Link to="/spese" className="btn btn-sm btn-outline-primary">
-            Rotta /spese
-          </Link>
-          <Link to="/bambini" className="btn btn-sm btn-outline-primary">
-            Rotta /bambini
-          </Link>
-        </div>
+        <Link to="/" className="btn btn-sm btn-outline-primary">
+          Torna a Oggi
+        </Link>
       </div>
     </div>
   );
@@ -64,30 +37,19 @@ function ContenutoApplicazione() {
 
   return (
     <div className="min-vh-100 d-flex flex-column">
-      <main className="container py-4 flex-grow-1">
-        {/* Avviso discreto di conferma dopo un'azione CRUD */}
-        {messaggioConferma && (
-          <div className="alert alert-success shadow-sm" role="alert">
-            {messaggioConferma}
-          </div>
-        )}
+      <BarraNavigazione />
 
-        {/* Avviso in caso di errore di connessione a json-server */}
-        {erroreServer && (
-          <div
-            className="alert alert-danger d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 shadow-sm"
-            role="alert"
-          >
-            <span>{erroreServer}</span>
-            <button
-              type="button"
-              className="btn btn-sm btn-outline-danger"
-              onClick={caricaDatiFamiglia}
-            >
-              Riprova connessione
-            </button>
-          </div>
-        )}
+      <main className="container py-4 flex-grow-1">
+        {/* Avviso di conferma dopo un'operazione CRUD */}
+        <MessaggioStato testo={messaggioConferma} variante="success" />
+
+        {/* Avviso di errore di connessione con pulsante di riprova */}
+        <MessaggioStato
+          testo={erroreServer}
+          variante="danger"
+          testoAzione="Riprova connessione"
+          onAzione={caricaDatiFamiglia}
+        />
 
         {/* Indicatore durante il caricamento iniziale dei dati */}
         {inCaricamento ? (
@@ -105,11 +67,43 @@ function ContenutoApplicazione() {
           </div>
         ) : (
           <Routes>
-            <Route path="/" element={<VistaInizialeTemporanea />} />
-            <Route path="/turni" element={<VistaInizialeTemporanea />} />
-            <Route path="/menu" element={<VistaInizialeTemporanea />} />
-            <Route path="/spese" element={<VistaInizialeTemporanea />} />
-            <Route path="/bambini" element={<VistaInizialeTemporanea />} />
+            <Route path="/" element={<PanoramicaOggi />} />
+            <Route
+              path="/turni"
+              element={
+                <SezioneInArrivo
+                  titoloSezione="Agenda e Turni Domestici"
+                  percorsoRotta="/turni"
+                />
+              }
+            />
+            <Route
+              path="/menu"
+              element={
+                <SezioneInArrivo
+                  titoloSezione="Menu Settimanale"
+                  percorsoRotta="/menu"
+                />
+              }
+            />
+            <Route
+              path="/spese"
+              element={
+                <SezioneInArrivo
+                  titoloSezione="Spese Ricorrenti"
+                  percorsoRotta="/spese"
+                />
+              }
+            />
+            <Route
+              path="/bambini"
+              element={
+                <SezioneInArrivo
+                  titoloSezione="Attività dei Bambini"
+                  percorsoRotta="/bambini"
+                />
+              }
+            />
           </Routes>
         )}
       </main>
