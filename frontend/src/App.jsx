@@ -1,8 +1,8 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
 // Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
-// principali (PanoramicaOggi su "/", BachecaTurni su "/turni" e
-// GrigliaMenuSettimanale su "/menu").
+// principali (PanoramicaOggi su "/", BachecaTurni su "/turni",
+// GrigliaMenuSettimanale su "/menu" e ElencoSpeseRicorrenti su "/spese").
 // ============================================================================
 
 import { Routes, Route, Link } from "react-router-dom";
@@ -13,8 +13,9 @@ import MessaggioStato from "./components/MessaggioStato";
 import PanoramicaOggi from "./pages/PanoramicaOggi";
 import BachecaTurni from "./pages/BachecaTurni";
 import GrigliaMenuSettimanale from "./pages/GrigliaMenuSettimanale";
+import ElencoSpeseRicorrenti from "./pages/ElencoSpeseRicorrenti";
 
-// Segnaposto temporaneo per le rotte dei blocchi successivi (/spese, /bambini)
+// Segnaposto temporaneo per la rotta dell'ultimo blocco (/bambini)
 function SezioneInArrivo({ titoloSezione, percorsoRotta }) {
   return (
     <div className="card border-0 shadow-sm">
@@ -72,15 +73,7 @@ function ContenutoApplicazione() {
             <Route path="/" element={<PanoramicaOggi />} />
             <Route path="/turni" element={<BachecaTurni />} />
             <Route path="/menu" element={<GrigliaMenuSettimanale />} />
-            <Route
-              path="/spese"
-              element={
-                <SezioneInArrivo
-                  titoloSezione="Spese Ricorrenti"
-                  percorsoRotta="/spese"
-                />
-              }
-            />
+            <Route path="/spese" element={<ElencoSpeseRicorrenti />} />
             <Route
               path="/bambini"
               element={
