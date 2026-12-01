@@ -1,6 +1,6 @@
 // ============================================================================
-// PANORAMICA DI OGGI (src/components/PanoramicaOggi.jsx)
-// Vista iniziale sulla rotta "/" che riunisce in modo ordinato e leggibile
+// PANORAMICA DI OGGI (src/pages/PanoramicaOggi.jsx)
+// Pagina iniziale sulla rotta "/" che riunisce in modo ordinato e leggibile
 // le priorità della giornata: turni domestici, menu di oggi, spese da pagare
 // e attività previste per i bambini.
 // ============================================================================

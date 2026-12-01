@@ -1,14 +1,14 @@
 // ============================================================================
-// BACHECA TURNI DOMESTICI (src/components/BachecaTurni.jsx)
-// Vista dedicata alla rotta "/turni": consente di creare un nuovo turno
+// BACHECA TURNI DOMESTICI (src/pages/BachecaTurni.jsx)
+// Pagina dedicata alla rotta "/turni": consente di creare un nuovo turno
 // domestico (titolo, data, membro assegnato, stato), filtrare l'elenco per
 // membro o stato, cambiare stato e rimuovere turni sincronizzando con l'API.
 // ============================================================================
 
 import { useState } from "react";
 import { useContestoFamiglia } from "../context/accessoContestoFamiglia";
-import SchedaTurno from "./SchedaTurno";
-import MessaggioStato from "./MessaggioStato";
+import SchedaTurno from "../components/SchedaTurno";
+import MessaggioStato from "../components/MessaggioStato";
 
 // Restituisce la data odierna in formato YYYY-MM-DD come valore predefinito del form
 function ottieniDataOggiIso() {

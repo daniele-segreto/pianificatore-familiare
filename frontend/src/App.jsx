@@ -1,7 +1,7 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
 // Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
-// principali (PanoramicaOggi su "/" e BachecaTurni su "/turni").
+// principali (PanoramicaOggi su "/" e BachecaTurni su "/turni" dalla cartella pages).
 // ============================================================================
 
 import { Routes, Route, Link } from "react-router-dom";
@@ -9,8 +9,8 @@ import { FornitoreContestoFamiglia } from "./context/ContestoFamiglia";
 import { useContestoFamiglia } from "./context/accessoContestoFamiglia";
 import BarraNavigazione from "./components/BarraNavigazione";
 import MessaggioStato from "./components/MessaggioStato";
-import PanoramicaOggi from "./components/PanoramicaOggi";
-import BachecaTurni from "./components/BachecaTurni";
+import PanoramicaOggi from "./pages/PanoramicaOggi";
+import BachecaTurni from "./pages/BachecaTurni";
 
 // Segnaposto temporaneo per le rotte dei blocchi successivi (/menu, /spese, /bambini)
 function SezioneInArrivo({ titoloSezione, percorsoRotta }) {

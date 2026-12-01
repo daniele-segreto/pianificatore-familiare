@@ -19,13 +19,15 @@ pianificatore-familiare/
         ├── services/
         │   └── apiFamiglia.js
         ├── context/
+        │   ├── accessoContestoFamiglia.js
         │   └── ContestoFamiglia.jsx
+        ├── pages/
+        │   ├── PanoramicaOggi.jsx
+        │   ├── BachecaTurni.jsx
+        │   ├── GrigliaMenuSettimanale.jsx
+        │   ├── ElencoSpeseRicorrenti.jsx
+        │   └── PannelloAttivitaBambini.jsx
         └── components/
             ├── BarraNavigazione.jsx
             ├── MessaggioStato.jsx
-            ├── PanoramicaOggi.jsx
-            ├── BachecaTurni.jsx
-            ├── SchedaTurno.jsx
-            ├── GrigliaMenuSettimanale.jsx
-            ├── ElencoSpeseRicorrenti.jsx
-            └── PannelloAttivitaBambini.jsx
+            └── SchedaTurno.jsx
