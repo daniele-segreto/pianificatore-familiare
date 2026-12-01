@@ -1,8 +1,7 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
 // Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
-// principali (con PanoramicaOggi sulla rotta "/" e segnaposti temporanei per
-// le sezioni successive).
+// principali (PanoramicaOggi su "/" e BachecaTurni su "/turni").
 // ============================================================================
 
 import { Routes, Route, Link } from "react-router-dom";
@@ -11,8 +10,9 @@ import { useContestoFamiglia } from "./context/accessoContestoFamiglia";
 import BarraNavigazione from "./components/BarraNavigazione";
 import MessaggioStato from "./components/MessaggioStato";
 import PanoramicaOggi from "./components/PanoramicaOggi";
+import BachecaTurni from "./components/BachecaTurni";
 
-// Segnaposto temporaneo per le rotte che completeremo nei blocchi successivi
+// Segnaposto temporaneo per le rotte dei blocchi successivi (/menu, /spese, /bambini)
 function SezioneInArrivo({ titoloSezione, percorsoRotta }) {
   return (
     <div className="card border-0 shadow-sm">
@@ -68,15 +68,7 @@ function ContenutoApplicazione() {
         ) : (
           <Routes>
             <Route path="/" element={<PanoramicaOggi />} />
-            <Route
-              path="/turni"
-              element={
-                <SezioneInArrivo
-                  titoloSezione="Agenda e Turni Domestici"
-                  percorsoRotta="/turni"
-                />
-              }
-            />
+            <Route path="/turni" element={<BachecaTurni />} />
             <Route
               path="/menu"
               element={
