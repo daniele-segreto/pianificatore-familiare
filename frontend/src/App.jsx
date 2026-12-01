@@ -1,11 +1,10 @@
 // ============================================================================
 // COMPONENTE PRINCIPALE DELL'APPLICAZIONE (src/App.jsx)
-// Integra BarraNavigazione, MessaggioStato, il contesto globale e le rotte
-// principali (PanoramicaOggi su "/", BachecaTurni su "/turni",
-// GrigliaMenuSettimanale su "/menu" e ElencoSpeseRicorrenti su "/spese").
+// Integra BarraNavigazione, MessaggioStato, il contesto globale e tutte le
+// rotte principali dell'applicazione (/, /turni, /menu, /spese, /bambini).
 // ============================================================================
 
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import { FornitoreContestoFamiglia } from "./context/ContestoFamiglia";
 import { useContestoFamiglia } from "./context/accessoContestoFamiglia";
 import BarraNavigazione from "./components/BarraNavigazione";
@@ -14,24 +13,7 @@ import PanoramicaOggi from "./pages/PanoramicaOggi";
 import BachecaTurni from "./pages/BachecaTurni";
 import GrigliaMenuSettimanale from "./pages/GrigliaMenuSettimanale";
 import ElencoSpeseRicorrenti from "./pages/ElencoSpeseRicorrenti";
-
-// Segnaposto temporaneo per la rotta dell'ultimo blocco (/bambini)
-function SezioneInArrivo({ titoloSezione, percorsoRotta }) {
-  return (
-    <div className="card border-0 shadow-sm">
-      <div className="card-body p-4">
-        <span className="badge text-bg-secondary mb-2">{percorsoRotta}</span>
-        <h1 className="h4 fw-bold mb-2">{titoloSezione}</h1>
-        <p className="text-muted mb-3">
-          Modulo in preparazione nei prossimi blocchi di sviluppo.
-        </p>
-        <Link to="/" className="btn btn-sm btn-outline-primary">
-          Torna a Oggi
-        </Link>
-      </div>
-    </div>
-  );
-}
+import PannelloAttivitaBambini from "./pages/PannelloAttivitaBambini";
 
 // Contenuto interno che legge gli stati condivisi dal contesto globale
 function ContenutoApplicazione() {
@@ -74,15 +56,7 @@ function ContenutoApplicazione() {
             <Route path="/turni" element={<BachecaTurni />} />
             <Route path="/menu" element={<GrigliaMenuSettimanale />} />
             <Route path="/spese" element={<ElencoSpeseRicorrenti />} />
-            <Route
-              path="/bambini"
-              element={
-                <SezioneInArrivo
-                  titoloSezione="Attività dei Bambini"
-                  percorsoRotta="/bambini"
-                />
-              }
-            />
+            <Route path="/bambini" element={<PannelloAttivitaBambini />} />
           </Routes>
         )}
       </main>
