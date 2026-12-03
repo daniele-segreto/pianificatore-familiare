@@ -1,8 +1,8 @@
 // ============================================================================
 // PANORAMICA DI OGGI (src/pages/PanoramicaOggi.jsx)
-// Pagina iniziale sulla rotta "/" che riunisce in modo ordinato e leggibile
+// Pagina iniziale sulla rotta "/" che riunisce in modo ordinato ed essenziale
 // le priorità della giornata: turni domestici, menu di oggi, spese da pagare
-// e attività previste per i bambini.
+// e attività previste per i bambini, con stile chiaro ed accenti neri.
 // ============================================================================
 
 import { Link } from "react-router-dom";
@@ -45,7 +45,7 @@ export default function PanoramicaOggi() {
     const nomeGiornoOggi = ottieniNomeGiornoOggi();
 
     // Individuiamo i turni assegnati per la data odierna; se non ce ne sono,
-    // mostriamo comunque quelli ancora "da fare" per non lasciare la card vuota
+    // mostriamo comunque quelli ancora "da fare" per non lasciare il blocco vuoto
     const turniDiOggi = turniDomestici.filter(
         (turno) => turno.data === dataOggiIso,
     );
@@ -70,39 +70,43 @@ export default function PanoramicaOggi() {
 
     return (
         <div>
-            {/* Intestazione della giornata con data leggibile */}
-            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+            {/* Intestazione della giornata in stile editoriale sobrio */}
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4 pb-3 border-bottom">
                 <div>
-                    <h1 className="h3 fw-bold mb-1">Oggi — {nomeGiornoOggi}</h1>
-                    <p className="text-muted mb-0">
-                        Riepilogo rapido di turni, pasti, scadenze e attività di famiglia (
-                        {dataOggiIso}).
+                    <h1 className="h4 fw-bold text-dark mb-1">Oggi — {nomeGiornoOggi}</h1>
+                    <p className="text-secondary small mb-0">
+                        {nomeGiornoOggi} · {dataOggiIso} — Riepilogo essenziale di turni,
+                        pasti, scadenze e attività.
                     </p>
                 </div>
+
                 <Link
                     to="/turni"
-                    className="btn btn-primary btn-sm align-self-start align-self-md-auto"
+                    className="link-dark fw-semibold small text-decoration-none border-bottom border-dark pb-1 align-self-start align-self-md-auto"
                 >
                     Gestisci tutti i turni
                 </Link>
             </div>
 
-            {/* Griglia responsive a due colonne su desktop */}
+            {/* Griglia a due colonne su desktop con schede chiare e bordi sottili */}
             <div className="row g-4">
-                {/* 1. Turni domestici in evidenza */}
+                {/* 1. Turni domestici */}
                 <div className="col-12 col-lg-6">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4">
-                            <div className="d-flex justify-content-between align-items-center mb-3">
-                                <h2 className="h5 fw-bold mb-0">Turni domestici</h2>
-                                <span className="badge text-bg-primary">
-                                    {turniInEvidenza.length}
+                            <div className="d-flex justify-content-between align-items-baseline mb-3 pb-2 border-bottom">
+                                <h2 className="h6 fw-bold text-uppercase text-dark mb-0">
+                                    Oggi · Turni Domestici
+                                </h2>
+                                <span className="small text-secondary">
+                                    {turniInEvidenza.length}{" "}
+                                    {turniInEvidenza.length === 1 ? "voce" : "voci"}
                                 </span>
                             </div>
 
                             {turniInEvidenza.length === 0 ? (
-                                <p className="text-muted mb-0">
-                                    Nessun turno in sospeso al momento. Ottimo lavoro di squadra!
+                                <p className="text-secondary small mb-0">
+                                    Nessun turno in sospeso al momento.
                                 </p>
                             ) : (
                                 <ul className="list-group list-group-flush">
@@ -111,29 +115,25 @@ export default function PanoramicaOggi() {
                                         return (
                                             <li
                                                 key={turno.id}
-                                                className="list-group-item px-0 d-flex justify-content-between align-items-start gap-3"
+                                                className="list-group-item px-0 py-2 d-flex justify-content-between align-items-center gap-3"
                                             >
-                                                <div>
+                                                <div className="min-w-0">
                                                     <div
-                                                        className={`fw-semibold ${completato
-                                                                ? "text-decoration-line-through text-muted"
-                                                                : ""
+                                                        className={`small fw-semibold ${completato
+                                                                ? "text-decoration-line-through text-secondary"
+                                                                : "text-dark"
                                                             }`}
                                                     >
                                                         {turno.titolo}
                                                     </div>
-                                                    <small className="text-muted">
-                                                        Assegnato a: <strong>{turno.assegnatoA}</strong> ·
-                                                        Data: {turno.data}
+                                                    <small className="text-secondary">
+                                                        {turno.assegnatoA} · {turno.data}
                                                     </small>
                                                 </div>
 
                                                 <button
                                                     type="button"
-                                                    className={`btn btn-sm flex-shrink-0 ${completato
-                                                            ? "btn-outline-secondary"
-                                                            : "btn-outline-success"
-                                                        }`}
+                                                    className="btn btn-sm btn-outline-dark py-1 px-2 flex-shrink-0"
                                                     onClick={() =>
                                                         cambiaStatoTurno(turno.id, turno.stato)
                                                     }
@@ -149,52 +149,56 @@ export default function PanoramicaOggi() {
                     </div>
                 </div>
 
-                {/* 2. Menu di oggi */}
+                {/* 2. Menu settimanale del giorno */}
                 <div className="col-12 col-lg-6">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4 d-flex flex-column justify-content-between">
                             <div>
-                                <div className="d-flex justify-content-between align-items-center mb-3">
-                                    <h2 className="h5 fw-bold mb-0">
-                                        Menu di oggi ({nomeGiornoOggi})
+                                <div className="d-flex justify-content-between align-items-baseline mb-3 pb-2 border-bottom">
+                                    <h2 className="h6 fw-bold text-uppercase text-dark mb-0">
+                                        Menu Settimanale · {nomeGiornoOggi}
                                     </h2>
                                     <Link
                                         to="/menu"
-                                        className="btn btn-sm btn-link text-decoration-none p-0"
+                                        className="link-dark small text-decoration-none border-bottom border-secondary"
                                     >
                                         Modifica menu
                                     </Link>
                                 </div>
 
                                 {menuDiOggi ? (
-                                    <div>
-                                        <div className="mb-3">
-                                            <span className="badge text-bg-light border text-dark mb-1">
+                                    <div className="small">
+                                        <div className="py-2 border-bottom d-flex justify-content-between gap-3">
+                                            <span className="fw-semibold text-secondary text-uppercase">
                                                 Pranzo
                                             </span>
-                                            <p className="mb-0 fw-medium">
+                                            <span className="fw-semibold text-dark text-end">
                                                 {menuDiOggi.pranzo || "Non indicato"}
-                                            </p>
+                                            </span>
                                         </div>
-                                        <div className="mb-3">
-                                            <span className="badge text-bg-light border text-dark mb-1">
+
+                                        <div className="py-2 border-bottom d-flex justify-content-between gap-3">
+                                            <span className="fw-semibold text-secondary text-uppercase">
                                                 Cena
                                             </span>
-                                            <p className="mb-0 fw-medium">
+                                            <span className="fw-semibold text-dark text-end">
                                                 {menuDiOggi.cena || "Non indicato"}
-                                            </p>
+                                            </span>
                                         </div>
+
                                         {menuDiOggi.noteIngredienti && (
-                                            <div className="p-2 rounded bg-light border">
-                                                <small className="text-muted d-block fw-semibold">
+                                            <div className="pt-2 mt-1">
+                                                <span className="fw-semibold text-dark d-block">
                                                     Note ingredienti
-                                                </small>
-                                                <small>{menuDiOggi.noteIngredienti}</small>
+                                                </span>
+                                                <span className="text-secondary">
+                                                    {menuDiOggi.noteIngredienti}
+                                                </span>
                                             </div>
                                         )}
                                     </div>
                                 ) : (
-                                    <p className="text-muted mb-0">
+                                    <p className="text-secondary small mb-0">
                                         Nessun piatto inserito per {nomeGiornoOggi}.
                                     </p>
                                 )}
@@ -203,19 +207,21 @@ export default function PanoramicaOggi() {
                     </div>
                 </div>
 
-                {/* 3. Spese ricorrenti ancora da pagare */}
+                {/* 3. Spese ricorrenti */}
                 <div className="col-12 col-lg-6">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4">
-                            <div className="d-flex justify-content-between align-items-center mb-3">
-                                <h2 className="h5 fw-bold mb-0">Spese ancora da pagare</h2>
-                                <span className="badge text-bg-warning text-dark">
-                                    € {totaleDaPagare.toFixed(2)}
+                            <div className="d-flex justify-content-between align-items-baseline mb-3 pb-2 border-bottom">
+                                <h2 className="h6 fw-bold text-uppercase text-dark mb-0">
+                                    Spese Ricorrenti
+                                </h2>
+                                <span className="small fw-bold text-dark">
+                                    Da pagare: € {totaleDaPagare.toFixed(2)}
                                 </span>
                             </div>
 
                             {speseDaPagare.length === 0 ? (
-                                <p className="text-success fw-medium mb-0">
+                                <p className="text-dark small fw-medium mb-0">
                                     Tutte le spese ricorrenti del mese risultano pagate.
                                 </p>
                             ) : (
@@ -224,22 +230,27 @@ export default function PanoramicaOggi() {
                                         {speseDaPagare.map((spesa) => (
                                             <li
                                                 key={spesa.id}
-                                                className="list-group-item px-0 d-flex justify-content-between align-items-center"
+                                                className="list-group-item px-0 py-2 d-flex justify-content-between align-items-center gap-2"
                                             >
-                                                <div>
-                                                    <div className="fw-medium">{spesa.voce}</div>
-                                                    <small className="text-muted">
+                                                <div className="small">
+                                                    <div className="fw-semibold text-dark">
+                                                        {spesa.voce}
+                                                    </div>
+                                                    <span className="text-secondary">
                                                         {spesa.categoria} · Scade il giorno{" "}
                                                         {spesa.scadenzaGiorno}
-                                                    </small>
+                                                    </span>
                                                 </div>
-                                                <span className="fw-semibold">
+                                                <span className="small fw-bold text-dark">
                                                     € {Number(spesa.importo || 0).toFixed(2)}
                                                 </span>
                                             </li>
                                         ))}
                                     </ul>
-                                    <Link to="/spese" className="btn btn-sm btn-outline-primary">
+                                    <Link
+                                        to="/spese"
+                                        className="link-dark small fw-semibold text-decoration-none border-bottom border-secondary"
+                                    >
                                         Vai alle spese ricorrenti
                                     </Link>
                                 </>
@@ -250,33 +261,37 @@ export default function PanoramicaOggi() {
 
                 {/* 4. Attività dei bambini */}
                 <div className="col-12 col-lg-6">
-                    <div className="card border-0 shadow-sm h-100">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4">
-                            <div className="d-flex justify-content-between align-items-center mb-3">
-                                <h2 className="h5 fw-bold mb-0">Attività dei bambini</h2>
+                            <div className="d-flex justify-content-between align-items-baseline mb-3 pb-2 border-bottom">
+                                <h2 className="h6 fw-bold text-uppercase text-dark mb-0">
+                                    Attività Bambini
+                                </h2>
                                 <Link
                                     to="/bambini"
-                                    className="btn btn-sm btn-link text-decoration-none p-0"
+                                    className="link-dark small text-decoration-none border-bottom border-secondary"
                                 >
                                     Dettagli e occorrente
                                 </Link>
                             </div>
 
                             {attivitaBambini.length === 0 ? (
-                                <p className="text-muted mb-0">
+                                <p className="text-secondary small mb-0">
                                     Nessuna attività registrata per i bambini.
                                 </p>
                             ) : (
-                                <ul className="list-group list-group-flush">
+                                <ul className="list-group list-group-flush mb-0">
                                     {attivitaBambini.map((attivita) => (
-                                        <li key={attivita.id} className="list-group-item px-0">
-                                            <div className="d-flex justify-content-between align-items-center gap-2">
-                                                <span className="fw-semibold">{attivita.attivita}</span>
-                                                <span className="badge text-bg-info text-dark">
+                                        <li key={attivita.id} className="list-group-item px-0 py-2">
+                                            <div className="d-flex justify-content-between align-items-baseline gap-2 small">
+                                                <span className="fw-semibold text-dark">
+                                                    {attivita.attivita}
+                                                </span>
+                                                <span className="fw-semibold text-secondary flex-shrink-0">
                                                     {attivita.bambino}
                                                 </span>
                                             </div>
-                                            <small className="text-muted d-block">
+                                            <small className="text-secondary d-block">
                                                 {attivita.giorniOrari}
                                             </small>
                                         </li>
