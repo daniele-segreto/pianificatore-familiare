@@ -1,12 +1,11 @@
 /* ============================================================================
 STILI MINIMALI DI SUPPORTO (src/index.css)
 Layout, griglia responsive e componenti grafici sono gestiti con Bootstrap 5.
-Qui restano soltanto piccole rifiniture su sfondo chiaro con accenti scuri.
+Qui restano soltanto piccole rifiniture su sfondo azzurrino tenue con accenti scuri.
 ============================================================================ */
 
 body {
-  background-color: #f6f9f9;
-  /* background-color: #c4d0d0; */
+  background-color: #e9f0f7;
   color: #111827;
   -webkit-font-smoothing: antialiased;
 }
