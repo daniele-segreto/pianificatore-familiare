@@ -2,14 +2,15 @@
 // ELENCO SPESE RICORRENTI (src/pages/ElencoSpeseRicorrenti.jsx)
 // Pagina dedicata alla rotta "/spese": consente di inserire una nuova spesa
 // fissa mensile, visualizzare totale mensile e totale ancora da pagare,
-// alternare rapidamente lo stato "pagato" / "da pagare" ed eliminare spese.
+// alternare rapidamente lo stato "pagato" / "da pagare" ed eliminare spese,
+// con stile chiaro ed accenti neri.
 // ============================================================================
 
 import { useState } from "react";
 import { useContestoFamiglia } from "../context/accessoContestoFamiglia";
 import MessaggioStato from "../components/MessaggioStato";
 
-// Categorie principali per raggruppare o leggere con immediatezza le spese fisse
+// Categorie principali per leggere con immediatezza le spese fisse
 const CATEGORIE_SPESE = [
     "Casa",
     "Utenze",
@@ -55,6 +56,12 @@ export default function ElencoSpeseRicorrenti() {
     );
 
     const spesePagateCount = speseRicorrenti.length - speseDaPagare.length;
+
+    // Individuiamo la spesa non pagata con giorno di scadenza più vicino per il riepilogo
+    const prossimaSpesaDaPagare = [...speseDaPagare].sort(
+        (spesaA, spesaB) =>
+            Number(spesaA.scadenzaGiorno || 31) - Number(spesaB.scadenzaGiorno || 31),
+    )[0] || null;
 
     // Filtra le spese in base al filtro selezionato ("tutte", "da-pagare", "pagate")
     const speseFiltrate = speseRicorrenti.filter((spesa) => {
@@ -155,10 +162,10 @@ export default function ElencoSpeseRicorrenti() {
 
     return (
         <div>
-            {/* Intestazione della sezione */}
-            <div className="mb-4">
-                <h1 className="h3 fw-bold mb-1">Spese Ricorrenti</h1>
-                <p className="text-muted mb-0">
+            {/* Intestazione della sezione in stile chiaro con accenti neri */}
+            <div className="mb-4 pb-3 border-bottom">
+                <h1 className="h4 fw-bold text-dark mb-1">Spese Ricorrenti</h1>
+                <p className="text-secondary small mb-0">
                     Tenga sotto controllo le uscite fisse mensili, le scadenze e gli
                     importi ancora da saldare.
                 </p>
@@ -167,18 +174,18 @@ export default function ElencoSpeseRicorrenti() {
             {/* Messaggio di validazione o errore locale */}
             <MessaggioStato testo={erroreLocale} variante="danger" />
 
-            {/* Riepilogo sintetico: totale mensile e totale ancora da pagare */}
+            {/* Riepilogo sintetico: totale mensile, totale da pagare e prossima scadenza */}
             <div className="row g-4 mb-4">
-                <div className="col-12 col-md-6">
-                    <div className="card border-0 shadow-sm h-100">
+                <div className="col-12 col-md-4">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4">
-                            <span className="small text-muted fw-semibold d-block mb-1">
-                                Totale mensile previsto
+                            <span className="small text-uppercase fw-bold text-secondary d-block mb-2">
+                                Totale Mensile Previsto
                             </span>
-                            <div className="h4 fw-bold mb-1">
+                            <div className="h4 fw-bold text-dark mb-1">
                                 € {totaleMensile.toFixed(2)}
                             </div>
-                            <small className="text-muted">
+                            <small className="text-secondary">
                                 Su {speseRicorrenti.length}{" "}
                                 {speseRicorrenti.length === 1
                                     ? "voce registrata"
@@ -188,46 +195,82 @@ export default function ElencoSpeseRicorrenti() {
                     </div>
                 </div>
 
-                <div className="col-12 col-md-6">
-                    <div className="card border-0 shadow-sm h-100">
+                <div className="col-12 col-md-4">
+                    <div className="card bg-white h-100">
                         <div className="card-body p-4">
-                            <div className="d-flex justify-content-between align-items-center mb-1">
-                                <span className="small text-muted fw-semibold">
-                                    Totale ancora da pagare
+                            <div className="d-flex justify-content-between align-items-baseline mb-2">
+                                <span className="small text-uppercase fw-bold text-secondary">
+                                    Totale Spese Non Pagate
                                 </span>
-                                <span className="badge text-bg-warning text-dark">
+                                <span className="small fw-semibold text-dark">
                                     {speseDaPagare.length} in sospeso
                                 </span>
                             </div>
                             <div className="h4 fw-bold text-dark mb-1">
                                 € {totaleDaPagare.toFixed(2)}
                             </div>
-                            <small className="text-muted">
-                                Già pagate: {spesePagateCount} · Da saldare:{" "}
-                                {speseDaPagare.length}
+                            <small className="text-secondary">
+                                Pagate: {spesePagateCount} · Da pagare: {speseDaPagare.length}
                             </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="col-12 col-md-4">
+                    <div className="card bg-white h-100">
+                        <div className="card-body p-4">
+                            <span className="small text-uppercase fw-bold text-secondary d-block mb-2">
+                                Prossima Scadenza Da Pagare
+                            </span>
+                            {prossimaSpesaDaPagare ? (
+                                <>
+                                    <div className="h6 fw-bold text-dark mb-1">
+                                        Giorno {prossimaSpesaDaPagare.scadenzaGiorno} ·{" "}
+                                        {prossimaSpesaDaPagare.voce}
+                                    </div>
+                                    <small className="text-secondary">
+                                        Importo: €{" "}
+                                        {Number(prossimaSpesaDaPagare.importo || 0).toFixed(2)} (
+                                        {prossimaSpesaDaPagare.categoria})
+                                    </small>
+                                </>
+                            ) : (
+                                <>
+                                    <div className="h6 fw-bold text-dark mb-1">
+                                        Nessuna scadenza aperta
+                                    </div>
+                                    <small className="text-secondary">
+                                        Tutte le spese del mese risultano saldate.
+                                    </small>
+                                </>
+                            )}
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* Form per l'inserimento di una nuova spesa fissa */}
-            <div className="card border-0 shadow-sm mb-4">
+            <div className="card bg-white mb-4">
                 <div className="card-body p-4">
-                    <h2 className="h5 fw-bold mb-3">Nuova spesa ricorrente</h2>
+                    <h2 className="h6 fw-bold text-uppercase text-dark pb-2 mb-3 border-bottom">
+                        Aggiungi Nuova Spesa Ricorrente
+                    </h2>
 
                     <form
                         onSubmit={gestisciCreazioneSpesa}
                         className="row g-3 align-items-end"
                     >
                         <div className="col-12 col-md-4">
-                            <label htmlFor="campoVoceSpesa" className="form-label fw-medium">
+                            <label
+                                htmlFor="campoVoceSpesa"
+                                className="form-label small fw-semibold text-dark"
+                            >
                                 Voce di spesa
                             </label>
                             <input
                                 id="campoVoceSpesa"
                                 type="text"
-                                className="form-control"
+                                className="form-control border-dark-subtle"
                                 placeholder="Es. Bolletta acqua, abbonamento palestra..."
                                 value={voceSpesa}
                                 onChange={(evento) => impostaVoceSpesa(evento.target.value)}
@@ -238,7 +281,7 @@ export default function ElencoSpeseRicorrenti() {
                         <div className="col-12 col-sm-6 col-md-2">
                             <label
                                 htmlFor="campoImportoSpesa"
-                                className="form-label fw-medium"
+                                className="form-label small fw-semibold text-dark"
                             >
                                 Importo (€)
                             </label>
@@ -247,7 +290,7 @@ export default function ElencoSpeseRicorrenti() {
                                 type="number"
                                 step="0.01"
                                 min="0.01"
-                                className="form-control"
+                                className="form-control border-dark-subtle"
                                 placeholder="0.00"
                                 value={importoSpesa}
                                 onChange={(evento) => impostaImportoSpesa(evento.target.value)}
@@ -258,7 +301,7 @@ export default function ElencoSpeseRicorrenti() {
                         <div className="col-12 col-sm-6 col-md-2">
                             <label
                                 htmlFor="campoScadenzaSpesa"
-                                className="form-label fw-medium"
+                                className="form-label small fw-semibold text-dark"
                             >
                                 Giorno scadenza
                             </label>
@@ -267,7 +310,7 @@ export default function ElencoSpeseRicorrenti() {
                                 type="number"
                                 min="1"
                                 max="31"
-                                className="form-control"
+                                className="form-control border-dark-subtle"
                                 value={scadenzaGiornoSpesa}
                                 onChange={(evento) =>
                                     impostaScadenzaGiornoSpesa(evento.target.value)
@@ -279,13 +322,13 @@ export default function ElencoSpeseRicorrenti() {
                         <div className="col-12 col-sm-6 col-md-2">
                             <label
                                 htmlFor="campoCategoriaSpesa"
-                                className="form-label fw-medium"
+                                className="form-label small fw-semibold text-dark"
                             >
                                 Categoria
                             </label>
                             <select
                                 id="campoCategoriaSpesa"
-                                className="form-select"
+                                className="form-select border-dark-subtle"
                                 value={categoriaSpesa}
                                 onChange={(evento) =>
                                     impostaCategoriaSpesa(evento.target.value)
@@ -305,7 +348,7 @@ export default function ElencoSpeseRicorrenti() {
                                 <input
                                     id="campoPagatoIniziale"
                                     type="checkbox"
-                                    className="form-check-input"
+                                    className="form-check-input border-dark"
                                     checked={pagatoIniziale}
                                     onChange={(evento) =>
                                         impostaPagatoIniziale(evento.target.checked)
@@ -314,7 +357,7 @@ export default function ElencoSpeseRicorrenti() {
                                 />
                                 <label
                                     htmlFor="campoPagatoIniziale"
-                                    className="form-check-label fw-medium"
+                                    className="form-check-label small fw-semibold text-dark"
                                 >
                                     Già pagata
                                 </label>
@@ -324,7 +367,7 @@ export default function ElencoSpeseRicorrenti() {
                         <div className="col-12 d-flex justify-content-end pt-1">
                             <button
                                 type="submit"
-                                className="btn btn-primary"
+                                className="btn btn-dark px-4"
                                 disabled={inSalvataggio}
                             >
                                 {inSalvataggio ? "Salvataggio in corso..." : "Aggiungi spesa"}
@@ -338,7 +381,7 @@ export default function ElencoSpeseRicorrenti() {
             <div className="d-flex flex-wrap gap-2 mb-3">
                 <button
                     type="button"
-                    className={`btn btn-sm ${filtroStatoSpesa === "tutte" ? "btn-dark" : "btn-outline-secondary"
+                    className={`btn btn-sm rounded-pill px-3 ${filtroStatoSpesa === "tutte" ? "btn-dark" : "btn-outline-dark"
                         }`}
                     onClick={() => impostaFiltroStatoSpesa("tutte")}
                 >
@@ -346,9 +389,7 @@ export default function ElencoSpeseRicorrenti() {
                 </button>
                 <button
                     type="button"
-                    className={`btn btn-sm ${filtroStatoSpesa === "da-pagare"
-                            ? "btn-warning text-dark"
-                            : "btn-outline-secondary"
+                    className={`btn btn-sm rounded-pill px-3 ${filtroStatoSpesa === "da-pagare" ? "btn-dark" : "btn-outline-dark"
                         }`}
                     onClick={() => impostaFiltroStatoSpesa("da-pagare")}
                 >
@@ -356,9 +397,7 @@ export default function ElencoSpeseRicorrenti() {
                 </button>
                 <button
                     type="button"
-                    className={`btn btn-sm ${filtroStatoSpesa === "pagate"
-                            ? "btn-success"
-                            : "btn-outline-secondary"
+                    className={`btn btn-sm rounded-pill px-3 ${filtroStatoSpesa === "pagate" ? "btn-dark" : "btn-outline-dark"
                         }`}
                     onClick={() => impostaFiltroStatoSpesa("pagate")}
                 >
@@ -368,8 +407,8 @@ export default function ElencoSpeseRicorrenti() {
 
             {/* Elenco delle spese ricorrenti */}
             {speseFiltrate.length === 0 ? (
-                <div className="card border-0 shadow-sm">
-                    <div className="card-body p-4 text-center text-muted">
+                <div className="card bg-white">
+                    <div className="card-body p-4 text-center text-secondary">
                         Nessuna spesa ricorrente visualizzata con il filtro selezionato.
                     </div>
                 </div>
@@ -382,48 +421,49 @@ export default function ElencoSpeseRicorrenti() {
                         return (
                             <div className="col-12" key={spesa.id}>
                                 <div
-                                    className={`card border-0 shadow-sm ${isPagata ? "bg-light" : "bg-white"
-                                        }`}
+                                    className={`card ${isPagata ? "bg-light" : "bg-white"}`}
                                 >
                                     <div className="card-body p-3 p-md-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                                         <div>
                                             <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                                                 <h2
                                                     className={`h6 fw-bold mb-0 ${isPagata
-                                                            ? "text-decoration-line-through text-muted"
-                                                            : ""
+                                                            ? "text-decoration-line-through text-secondary"
+                                                            : "text-dark"
                                                         }`}
                                                 >
                                                     {spesa.voce}
                                                 </h2>
-                                                <span className="badge text-bg-light border text-dark">
+                                                <span className="small text-secondary">·</span>
+                                                <span className="small fw-semibold text-dark">
                                                     {spesa.categoria}
                                                 </span>
+                                                <span className="small text-secondary">·</span>
                                                 <span
-                                                    className={`badge ${isPagata
-                                                            ? "text-bg-success"
-                                                            : "text-bg-warning text-dark"
+                                                    className={`small fw-semibold ${isPagata ? "text-secondary" : "text-dark"
                                                         }`}
                                                 >
                                                     {isPagata ? "Pagata" : "Da pagare"}
                                                 </span>
                                             </div>
 
-                                            <small className="text-muted">
+                                            <small className="text-secondary">
                                                 Scadenza mensile: giorno{" "}
-                                                <strong>{spesa.scadenzaGiorno}</strong>
+                                                <strong className="text-dark">
+                                                    {spesa.scadenzaGiorno}
+                                                </strong>
                                             </small>
                                         </div>
 
                                         <div className="d-flex flex-wrap align-items-center justify-content-between justify-content-md-end gap-3">
-                                            <span className="fs-6 fw-bold">
+                                            <span className="fs-6 fw-bold text-dark">
                                                 € {Number(spesa.importo || 0).toFixed(2)}
                                             </span>
 
                                             <div className="d-flex gap-2">
                                                 <button
                                                     type="button"
-                                                    className={`btn btn-sm ${isPagata ? "btn-outline-secondary" : "btn-success"
+                                                    className={`btn btn-sm ${isPagata ? "btn-outline-dark" : "btn-dark"
                                                         }`}
                                                     disabled={inOperazione}
                                                     onClick={() =>
@@ -435,7 +475,7 @@ export default function ElencoSpeseRicorrenti() {
 
                                                 <button
                                                     type="button"
-                                                    className="btn btn-sm btn-outline-danger"
+                                                    className="btn btn-sm btn-outline-dark"
                                                     disabled={inOperazione}
                                                     onClick={() => gestisciEliminazioneSpesa(spesa.id)}
                                                 >
