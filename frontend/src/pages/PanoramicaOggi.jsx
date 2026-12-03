@@ -32,6 +32,12 @@ function ottieniDataIsoOggi() {
     return `${anno}-${mese}-${giorno}`;
 }
 
+// Formatta un importo numerico in stile italiano (es. 145.5 -> "145,50 €")
+function formattaEuro(valoreNumerico) {
+    const numeroPulito = Number(valoreNumerico) || 0;
+    return `${numeroPulito.toFixed(2).replace(".", ",")} €`;
+}
+
 export default function PanoramicaOggi() {
     const {
         turniDomestici,
@@ -216,7 +222,7 @@ export default function PanoramicaOggi() {
                                     Spese Ricorrenti
                                 </h2>
                                 <span className="small fw-bold text-dark">
-                                    Da pagare: € {totaleDaPagare.toFixed(2)}
+                                    Da pagare: {formattaEuro(totaleDaPagare)}
                                 </span>
                             </div>
 
@@ -242,7 +248,7 @@ export default function PanoramicaOggi() {
                                                     </span>
                                                 </div>
                                                 <span className="small fw-bold text-dark">
-                                                    € {Number(spesa.importo || 0).toFixed(2)}
+                                                    {formattaEuro(spesa.importo)}
                                                 </span>
                                             </li>
                                         ))}

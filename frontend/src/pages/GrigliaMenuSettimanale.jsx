@@ -9,6 +9,27 @@ import { useState } from "react";
 import { useContestoFamiglia } from "../context/accessoContestoFamiglia";
 import MessaggioStato from "../components/MessaggioStato";
 
+// Icona SVG essenziale per avviare la modifica diretta (matita)
+function IconaModifica() {
+    return (
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+    );
+}
+
 // Icona SVG essenziale per confermare il salvataggio della modifica (spunta)
 function IconaConferma() {
     return (
@@ -133,10 +154,7 @@ export default function GrigliaMenuSettimanale() {
         if (evento.key === "Escape") {
             evento.preventDefault();
             annullaModificaGiorno();
-        } else if (
-            evento.key === "Enter" &&
-            evento.target.tagName !== "TEXTAREA"
-        ) {
+        } else if (evento.key === "Enter" && evento.target.tagName !== "TEXTAREA") {
             evento.preventDefault();
             await salvaModificaGiorno(voceGiorno);
         }
@@ -149,7 +167,7 @@ export default function GrigliaMenuSettimanale() {
                 <h1 className="h4 fw-bold text-dark mb-1">Menu Settimanale</h1>
                 <p className="text-secondary small mb-0">
                     Pianifichi pranzi, cene e note ingredienti per tutta la settimana.
-                    Clicchi su &ldquo;Modifica&rdquo; sul giorno desiderato.
+                    Clicchi sull&rsquo;icona di modifica sul giorno desiderato.
                 </p>
             </div>
 
@@ -169,8 +187,7 @@ export default function GrigliaMenuSettimanale() {
                                 className="card bg-white h-100"
                                 onKeyDown={
                                     inModifica
-                                        ? (evento) =>
-                                            gestisciTastiRapidiGiorno(evento, voceGiorno)
+                                        ? (evento) => gestisciTastiRapidiGiorno(evento, voceGiorno)
                                         : undefined
                                 }
                             >
@@ -299,10 +316,12 @@ export default function GrigliaMenuSettimanale() {
                                                 </h2>
                                                 <button
                                                     type="button"
-                                                    className="btn btn-sm btn-outline-dark py-1 px-2"
+                                                    className="btn btn-sm btn-outline-dark d-inline-flex align-items-center justify-content-center p-2"
                                                     onClick={() => avviaModificaGiorno(voceGiorno)}
+                                                    title={`Modifica menu di ${voceGiorno.giorno}`}
+                                                    aria-label={`Modifica menu di ${voceGiorno.giorno}`}
                                                 >
-                                                    Modifica
+                                                    <IconaModifica />
                                                 </button>
                                             </div>
 
