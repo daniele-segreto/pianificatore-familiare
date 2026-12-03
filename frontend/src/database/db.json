@@ -3,21 +3,21 @@
     {
       "id": "1",
       "titolo": "Fare la spesa settimanale e acqua",
-      "data": "2026-12-01",
+      "data": "2026-12-03",
       "assegnatoA": "Papà",
       "stato": "da fare"
     },
     {
       "id": "2",
       "titolo": "Preparare zaini e merende per domani",
-      "data": "2026-12-01",
+      "data": "2026-12-03",
       "assegnatoA": "Mamma",
       "stato": "da fare"
     },
     {
       "id": "3",
       "titolo": "Stendere lavatrice colorati",
-      "data": "2026-12-01",
+      "data": "2026-12-03",
       "assegnatoA": "Papà",
       "stato": "completato"
     },

@@ -20,6 +20,7 @@ import {
     eliminaSpesaRicorrenteApi,
     ottieniAttivitaBambiniApi,
     creaAttivitaBambinoApi,
+    aggiornaAttivitaBambinoApi,
     eliminaAttivitaBambinoApi,
 } from "../services/apiFamiglia";
 
@@ -128,6 +129,21 @@ export function FornitoreContestoFamiglia({ children }) {
         mostraNotificaConferma("Turno domestico aggiunto con successo.");
     }
 
+    // Modifica i campi di un turno esistente (titolo, data, assegnatoA, stato)
+    async function modificaTurnoDomestico(identificativoTurno, datiAggiornati) {
+        const turnoAggiornato = await aggiornaTurnoDomesticoApi(
+            identificativoTurno,
+            datiAggiornati,
+        );
+
+        impostaTurniDomestici((turniPrecedenti) =>
+            turniPrecedenti.map((turno) =>
+                turno.id === identificativoTurno ? turnoAggiornato : turno,
+            ),
+        );
+        mostraNotificaConferma("Turno domestico aggiornato.");
+    }
+
     // Alterna lo stato di un turno tra "da fare" e "completato"
     async function cambiaStatoTurno(identificativoTurno, statoAttuale) {
         const prossimoStato =
@@ -187,6 +203,21 @@ export function FornitoreContestoFamiglia({ children }) {
         mostraNotificaConferma("Spesa ricorrente aggiunta.");
     }
 
+    // Modifica i campi di una spesa ricorrente (voce, importo, scadenzaGiorno, categoria, pagato)
+    async function modificaSpesaRicorrente(identificativoSpesa, datiAggiornati) {
+        const spesaAggiornata = await aggiornaSpesaRicorrenteApi(
+            identificativoSpesa,
+            datiAggiornati,
+        );
+
+        impostaSpeseRicorrenti((spesePrecedenti) =>
+            spesePrecedenti.map((spesa) =>
+                spesa.id === identificativoSpesa ? spesaAggiornata : spesa,
+            ),
+        );
+        mostraNotificaConferma("Spesa ricorrente aggiornata.");
+    }
+
     // Alterna lo stato "pagato" di una spesa ricorrente
     async function segnaSpesaPagata(identificativoSpesa, statoPagatoAttuale) {
         const spesaAggiornata = await aggiornaSpesaRicorrenteApi(
@@ -229,6 +260,24 @@ export function FornitoreContestoFamiglia({ children }) {
         mostraNotificaConferma("Attività per i bambini aggiunta.");
     }
 
+    // Modifica i campi di un'attività dei bambini (bambino, attivita, giorniOrari, occorrente, note)
+    async function modificaAttivitaBambino(
+        identificativoAttivita,
+        datiAggiornati,
+    ) {
+        const attivitaAggiornata = await aggiornaAttivitaBambinoApi(
+            identificativoAttivita,
+            datiAggiornati,
+        );
+
+        impostaAttivitaBambini((attivitaPrecedenti) =>
+            attivitaPrecedenti.map((attivita) =>
+                attivita.id === identificativoAttivita ? attivitaAggiornata : attivita,
+            ),
+        );
+        mostraNotificaConferma("Attività per i bambini aggiornata.");
+    }
+
     // Elimina un'attività dei bambini
     async function rimuoviAttivitaBambino(identificativoAttivita) {
         await eliminaAttivitaBambinoApi(identificativoAttivita);
@@ -251,13 +300,16 @@ export function FornitoreContestoFamiglia({ children }) {
         messaggioConferma,
         caricaDatiFamiglia,
         aggiungiTurnoDomestico,
+        modificaTurnoDomestico,
         cambiaStatoTurno,
         rimuoviTurnoDomestico,
         aggiornaPastoSettimanale,
         aggiungiSpesaRicorrente,
+        modificaSpesaRicorrente,
         segnaSpesaPagata,
         rimuoviSpesaRicorrente,
         aggiungiAttivitaBambino,
+        modificaAttivitaBambino,
         rimuoviAttivitaBambino,
     };
 

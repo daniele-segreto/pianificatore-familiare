@@ -5,7 +5,8 @@ Qui restano soltanto piccole rifiniture su sfondo chiaro con accenti scuri.
 ============================================================================ */
 
 body {
-  background-color: #f6f7f9;
+  background-color: #f6f9f9;
+  /* background-color: #c4d0d0; */
   color: #111827;
   -webkit-font-smoothing: antialiased;
 }

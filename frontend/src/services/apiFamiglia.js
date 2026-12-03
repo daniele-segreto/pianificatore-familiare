@@ -17,9 +17,9 @@ async function eseguiRichiestaHttp(percorsoEndpoint, opzioniRichiesta = {}) {
     const configurazione = {
         headers: {
             "Content-Type": "application/json",
-            ...(opzioniRichiesta.headers || {})
+            ...(opzioniRichiesta.headers || {}),
         },
-        ...opzioniRichiesta
+        ...opzioniRichiesta,
     };
 
     // Eseguiamo la richiesta verso il server
@@ -28,7 +28,7 @@ async function eseguiRichiestaHttp(percorsoEndpoint, opzioniRichiesta = {}) {
     // Controlliamo che la risposta rientri nei codici di successo HTTP (200-299)
     if (!rispostaServer.ok) {
         throw new Error(
-            `Errore di comunicazione con il server (${rispostaServer.status}) su ${percorsoEndpoint}`
+            `Errore di comunicazione con il server (${rispostaServer.status}) su ${percorsoEndpoint}`,
         );
     }
 
@@ -48,22 +48,25 @@ export async function ottieniTurniDomesticiApi() {
 export async function creaTurnoDomesticoApi(datiNuovoTurno) {
     return await eseguiRichiestaHttp("/turniDomestici", {
         method: "POST",
-        body: JSON.stringify(datiNuovoTurno)
+        body: JSON.stringify(datiNuovoTurno),
     });
 }
 
 // Aggiorna parzialmente un turno esistente tramite richiesta PATCH
-export async function aggiornaTurnoDomesticoApi(identificativoTurno, campiAggiornati) {
+export async function aggiornaTurnoDomesticoApi(
+    identificativoTurno,
+    campiAggiornati,
+) {
     return await eseguiRichiestaHttp(`/turniDomestici/${identificativoTurno}`, {
         method: "PATCH",
-        body: JSON.stringify(campiAggiornati)
+        body: JSON.stringify(campiAggiornati),
     });
 }
 
 // Elimina un turno domestico tramite richiesta DELETE
 export async function eliminaTurnoDomesticoApi(identificativoTurno) {
     return await eseguiRichiestaHttp(`/turniDomestici/${identificativoTurno}`, {
-        method: "DELETE"
+        method: "DELETE",
     });
 }
 
@@ -75,10 +78,13 @@ export async function ottieniMenuSettimanaleApi() {
 }
 
 // Aggiorna pranzo, cena o note ingredienti di un giorno tramite richiesta PATCH
-export async function aggiornaGiornoMenuApi(identificativoGiorno, campiGiornoAggiornati) {
+export async function aggiornaGiornoMenuApi(
+    identificativoGiorno,
+    campiGiornoAggiornati,
+) {
     return await eseguiRichiestaHttp(`/menuSettimanale/${identificativoGiorno}`, {
         method: "PATCH",
-        body: JSON.stringify(campiGiornoAggiornati)
+        body: JSON.stringify(campiGiornoAggiornati),
     });
 }
 
@@ -93,22 +99,25 @@ export async function ottieniSpeseRicorrentiApi() {
 export async function creaSpesaRicorrenteApi(datiNuovaSpesa) {
     return await eseguiRichiestaHttp("/speseRicorrenti", {
         method: "POST",
-        body: JSON.stringify(datiNuovaSpesa)
+        body: JSON.stringify(datiNuovaSpesa),
     });
 }
 
-// Aggiorna una spesa ricorrente (es. stato "pagato") tramite richiesta PATCH
-export async function aggiornaSpesaRicorrenteApi(identificativoSpesa, campiSpesaAggiornati) {
+// Aggiorna una spesa ricorrente (es. importo, scadenza o stato "pagato") tramite richiesta PATCH
+export async function aggiornaSpesaRicorrenteApi(
+    identificativoSpesa,
+    campiSpesaAggiornati,
+) {
     return await eseguiRichiestaHttp(`/speseRicorrenti/${identificativoSpesa}`, {
         method: "PATCH",
-        body: JSON.stringify(campiSpesaAggiornati)
+        body: JSON.stringify(campiSpesaAggiornati),
     });
 }
 
 // Elimina una spesa ricorrente tramite richiesta DELETE
 export async function eliminaSpesaRicorrenteApi(identificativoSpesa) {
     return await eseguiRichiestaHttp(`/speseRicorrenti/${identificativoSpesa}`, {
-        method: "DELETE"
+        method: "DELETE",
     });
 }
 
@@ -123,13 +132,27 @@ export async function ottieniAttivitaBambiniApi() {
 export async function creaAttivitaBambinoApi(datiNuovaAttivita) {
     return await eseguiRichiestaHttp("/attivitaBambini", {
         method: "POST",
-        body: JSON.stringify(datiNuovaAttivita)
+        body: JSON.stringify(datiNuovaAttivita),
     });
+}
+
+// Aggiorna i dettagli di un'attività dei bambini tramite richiesta PATCH
+export async function aggiornaAttivitaBambinoApi(
+    identificativoAttivita,
+    campiAttivitaAggiornati,
+) {
+    return await eseguiRichiestaHttp(
+        `/attivitaBambini/${identificativoAttivita}`,
+        {
+            method: "PATCH",
+            body: JSON.stringify(campiAttivitaAggiornati),
+        },
+    );
 }
 
 // Elimina un'attività di un bambino tramite richiesta DELETE
 export async function eliminaAttivitaBambinoApi(identificativoAttivita) {
     return await eseguiRichiestaHttp(`/attivitaBambini/${identificativoAttivita}`, {
-        method: "DELETE"
+        method: "DELETE",
     });
 }
