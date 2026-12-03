@@ -87,7 +87,7 @@
       "importo": 650,
       "scadenzaGiorno": 5,
       "categoria": "Casa",
-      "pagato": true
+      "pagato": false
     },
     {
       "id": "2",
@@ -103,7 +103,7 @@
       "importo": 34.9,
       "scadenzaGiorno": 18,
       "categoria": "Utenze",
-      "pagato": false
+      "pagato": true
     },
     {
       "id": "4",
