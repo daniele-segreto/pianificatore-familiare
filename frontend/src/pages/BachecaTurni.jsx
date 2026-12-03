@@ -1,8 +1,9 @@
 // ============================================================================
 // BACHECA TURNI DOMESTICI (src/pages/BachecaTurni.jsx)
 // Pagina dedicata alla rotta "/turni": consente di creare un nuovo turno
-// domestico (titolo, data, membro assegnato, stato), filtrare l'elenco per
-// membro o stato, cambiare stato e rimuovere turni sincronizzando con l'API.
+// domestico (titolo, data, membro assegnato, stato), modificare qualsiasi
+// campo di un turno esistente direttamente sulla scheda, filtrare l'elenco
+// per membro o stato, cambiare stato e rimuovere turni con l'API.
 // ============================================================================
 
 import { useState } from "react";
@@ -19,13 +20,17 @@ function ottieniDataOggiIso() {
     return `${anno}-${mese}-${giorno}`;
 }
 
-// Membri della famiglia disponibili per l'assegnazione e il filtro
+// Membri della famiglia disponibili per l'assegnazione del turno
 const MEMBRI_FAMIGLIA = ["Papà", "Mamma", "Bambini", "Tutti"];
+
+// Singoli assegnatari mostrati come pill di filtro dopo il pulsante generale "Tutti"
+const FILTRI_ASSEGNATARI = ["Papà", "Mamma", "Bambini"];
 
 export default function BachecaTurni() {
     const {
         turniDomestici,
         aggiungiTurnoDomestico,
+        modificaTurnoDomestico,
         cambiaStatoTurno,
         rimuoviTurnoDomestico,
     } = useContestoFamiglia();
@@ -82,6 +87,25 @@ export default function BachecaTurni() {
             console.error("Errore creazione turno:", errore);
         } finally {
             impostaInSalvataggio(false);
+        }
+    }
+
+    // Salva la modifica completa di un turno esistente tramite il contesto
+    async function gestisciModificaTurno(identificativoTurno, datiAggiornati) {
+        impostaErroreLocale(null);
+        impostaIdTurnoInCorso(identificativoTurno);
+
+        try {
+            await modificaTurnoDomestico(identificativoTurno, datiAggiornati);
+            return true;
+        } catch (errore) {
+            impostaErroreLocale(
+                "Impossibile salvare le modifiche del turno. Verifichi la connessione al server.",
+            );
+            console.error("Errore modifica turno:", errore);
+            return false;
+        } finally {
+            impostaIdTurnoInCorso(null);
         }
     }
 
@@ -275,7 +299,7 @@ export default function BachecaTurni() {
                                 >
                                     Tutti
                                 </button>
-                                {MEMBRI_FAMIGLIA.map((membro) => (
+                                {FILTRI_ASSEGNATARI.map((membro) => (
                                     <button
                                         key={membro}
                                         type="button"
@@ -340,6 +364,7 @@ export default function BachecaTurni() {
                             <SchedaTurno
                                 turno={turno}
                                 onCambiaStato={gestisciCambioStato}
+                                onModificaTurno={gestisciModificaTurno}
                                 onEliminaTurno={gestisciEliminazioneTurno}
                                 inOperazione={idTurnoInCorso === turno.id}
                             />
