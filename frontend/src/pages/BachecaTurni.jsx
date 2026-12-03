@@ -134,23 +134,22 @@ export default function BachecaTurni() {
 
     return (
         <div>
-            {/* Intestazione della sezione e riepilogo numerico */}
-            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+            {/* Intestazione della sezione e riepilogo essenziale in stile chiaro/nero */}
+            <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4 pb-3 border-bottom">
                 <div>
-                    <h1 className="h3 fw-bold mb-1">Agenda e Turni Domestici</h1>
-                    <p className="text-muted mb-0">
+                    <h1 className="h4 fw-bold text-dark mb-1">
+                        Agenda e Turni Domestici
+                    </h1>
+                    <p className="text-secondary small mb-0">
                         Organizzi le incombenze quotidiane assegnando compiti, date e stati
                         di avanzamento.
                     </p>
                 </div>
 
-                <div className="d-flex flex-wrap gap-2">
-                    <span className="badge text-bg-warning text-dark px-3 py-2">
-                        Da fare: {turniDaFareCount}
-                    </span>
-                    <span className="badge text-bg-success px-3 py-2">
-                        Completati: {turniCompletatiCount}
-                    </span>
+                <div className="d-flex flex-wrap gap-3 small fw-semibold text-dark">
+                    <span>Da fare: {turniDaFareCount}</span>
+                    <span className="text-secondary">·</span>
+                    <span>Completati: {turniCompletatiCount}</span>
                 </div>
             </div>
 
@@ -158,9 +157,11 @@ export default function BachecaTurni() {
             <MessaggioStato testo={erroreLocale} variante="danger" />
 
             {/* Form per la creazione di un nuovo turno domestico */}
-            <div className="card border-0 shadow-sm mb-4">
+            <div className="card bg-white mb-4">
                 <div className="card-body p-4">
-                    <h2 className="h5 fw-bold mb-3">Nuovo turno domestico</h2>
+                    <h2 className="h6 fw-bold text-uppercase text-dark pb-2 mb-3 border-bottom">
+                        Nuovo Turno Domestico
+                    </h2>
 
                     <form
                         onSubmit={gestisciCreazioneTurno}
@@ -169,14 +170,14 @@ export default function BachecaTurni() {
                         <div className="col-12 col-md-5">
                             <label
                                 htmlFor="campoTitoloTurno"
-                                className="form-label fw-medium"
+                                className="form-label small fw-semibold text-dark"
                             >
                                 Attività / Turno
                             </label>
                             <input
                                 id="campoTitoloTurno"
                                 type="text"
-                                className="form-control"
+                                className="form-control border-dark-subtle"
                                 placeholder="Es. Fare la spesa, stendere il bucato..."
                                 value={titoloTurno}
                                 onChange={(evento) => impostaTitoloTurno(evento.target.value)}
@@ -185,13 +186,16 @@ export default function BachecaTurni() {
                         </div>
 
                         <div className="col-12 col-sm-6 col-md-3">
-                            <label htmlFor="campoDataTurno" className="form-label fw-medium">
+                            <label
+                                htmlFor="campoDataTurno"
+                                className="form-label small fw-semibold text-dark"
+                            >
                                 Data
                             </label>
                             <input
                                 id="campoDataTurno"
                                 type="date"
-                                className="form-control"
+                                className="form-control border-dark-subtle"
                                 value={dataTurno}
                                 onChange={(evento) => impostaDataTurno(evento.target.value)}
                                 disabled={inSalvataggio}
@@ -201,13 +205,13 @@ export default function BachecaTurni() {
                         <div className="col-12 col-sm-6 col-md-2">
                             <label
                                 htmlFor="campoAssegnatoTurno"
-                                className="form-label fw-medium"
+                                className="form-label small fw-semibold text-dark"
                             >
                                 Assegnato a
                             </label>
                             <select
                                 id="campoAssegnatoTurno"
-                                className="form-select"
+                                className="form-select border-dark-subtle"
                                 value={assegnatoATurno}
                                 onChange={(evento) =>
                                     impostaAssegnatoATurno(evento.target.value)
@@ -223,12 +227,15 @@ export default function BachecaTurni() {
                         </div>
 
                         <div className="col-12 col-sm-6 col-md-2">
-                            <label htmlFor="campoStatoTurno" className="form-label fw-medium">
+                            <label
+                                htmlFor="campoStatoTurno"
+                                className="form-label small fw-semibold text-dark"
+                            >
                                 Stato iniziale
                             </label>
                             <select
                                 id="campoStatoTurno"
-                                className="form-select"
+                                className="form-select border-dark-subtle"
                                 value={statoTurno}
                                 onChange={(evento) => impostaStatoTurno(evento.target.value)}
                                 disabled={inSalvataggio}
@@ -241,7 +248,7 @@ export default function BachecaTurni() {
                         <div className="col-12 d-flex justify-content-end pt-1">
                             <button
                                 type="submit"
-                                className="btn btn-primary"
+                                className="btn btn-dark px-4"
                                 disabled={inSalvataggio}
                             >
                                 {inSalvataggio ? "Salvataggio in corso..." : "Aggiungi turno"}
@@ -252,19 +259,17 @@ export default function BachecaTurni() {
             </div>
 
             {/* Barra dei filtri rapidi per membro e per stato */}
-            <div className="card border-0 shadow-sm mb-4">
+            <div className="card bg-white mb-4">
                 <div className="card-body p-3 p-md-4">
                     <div className="row g-3 align-items-center">
                         <div className="col-12 col-md-6">
-                            <span className="small fw-semibold text-muted d-block mb-2">
-                                Filtra per membro della famiglia
+                            <span className="small fw-bold text-uppercase text-dark d-block mb-2">
+                                Filtra per persona
                             </span>
                             <div className="d-flex flex-wrap gap-2">
                                 <button
                                     type="button"
-                                    className={`btn btn-sm ${filtroMembro === "tutti"
-                                            ? "btn-primary"
-                                            : "btn-outline-secondary"
+                                    className={`btn btn-sm rounded-pill px-3 ${filtroMembro === "tutti" ? "btn-dark" : "btn-outline-dark"
                                         }`}
                                     onClick={() => impostaFiltroMembro("tutti")}
                                 >
@@ -274,9 +279,7 @@ export default function BachecaTurni() {
                                     <button
                                         key={membro}
                                         type="button"
-                                        className={`btn btn-sm ${filtroMembro === membro
-                                                ? "btn-primary"
-                                                : "btn-outline-secondary"
+                                        className={`btn btn-sm rounded-pill px-3 ${filtroMembro === membro ? "btn-dark" : "btn-outline-dark"
                                             }`}
                                         onClick={() => impostaFiltroMembro(membro)}
                                     >
@@ -287,15 +290,13 @@ export default function BachecaTurni() {
                         </div>
 
                         <div className="col-12 col-md-6">
-                            <span className="small fw-semibold text-muted d-block mb-2">
+                            <span className="small fw-bold text-uppercase text-dark d-block mb-2">
                                 Filtra per stato
                             </span>
                             <div className="d-flex flex-wrap gap-2">
                                 <button
                                     type="button"
-                                    className={`btn btn-sm ${filtroStato === "tutti"
-                                            ? "btn-dark"
-                                            : "btn-outline-secondary"
+                                    className={`btn btn-sm rounded-pill px-3 ${filtroStato === "tutti" ? "btn-dark" : "btn-outline-dark"
                                         }`}
                                     onClick={() => impostaFiltroStato("tutti")}
                                 >
@@ -303,9 +304,7 @@ export default function BachecaTurni() {
                                 </button>
                                 <button
                                     type="button"
-                                    className={`btn btn-sm ${filtroStato === "da fare"
-                                            ? "btn-warning text-dark"
-                                            : "btn-outline-secondary"
+                                    className={`btn btn-sm rounded-pill px-3 ${filtroStato === "da fare" ? "btn-dark" : "btn-outline-dark"
                                         }`}
                                     onClick={() => impostaFiltroStato("da fare")}
                                 >
@@ -313,9 +312,9 @@ export default function BachecaTurni() {
                                 </button>
                                 <button
                                     type="button"
-                                    className={`btn btn-sm ${filtroStato === "completato"
-                                            ? "btn-success"
-                                            : "btn-outline-secondary"
+                                    className={`btn btn-sm rounded-pill px-3 ${filtroStato === "completato"
+                                            ? "btn-dark"
+                                            : "btn-outline-dark"
                                         }`}
                                     onClick={() => impostaFiltroStato("completato")}
                                 >
@@ -329,8 +328,8 @@ export default function BachecaTurni() {
 
             {/* Elenco dei turni filtrati */}
             {turniFiltrati.length === 0 ? (
-                <div className="card border-0 shadow-sm">
-                    <div className="card-body p-4 text-center text-muted">
+                <div className="card bg-white">
+                    <div className="card-body p-4 text-center text-secondary">
                         Nessun turno domestico corrisponde ai filtri selezionati.
                     </div>
                 </div>
