@@ -1,14 +1,24 @@
 /* ============================================================================
 STILI MINIMALI DI SUPPORTO (src/index.css)
 Layout, griglia responsive e componenti grafici sono gestiti con Bootstrap 5.
-Qui restano soltanto piccole rifiniture per la leggibilità quotidiana.
+Qui restano soltanto piccole rifiniture su sfondo chiaro con accenti scuri.
 ============================================================================ */
 
 body {
-  background-color: #f8f9fa;
-  color: #212529;
+  background-color: #f6f7f9;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Bordo sottile e ombra leggera per card nitide e ben scandite */
 .card {
   border-radius: 0.75rem;
+  border-color: #e5e7eb !important;
+  box-shadow: 0 1px 4px rgba(17, 24, 39, 0.04) !important;
+}
+
+/* Transizione discreta su pulsanti e voci di navigazione */
+.btn,
+.nav-link {
+  transition: all 0.16s ease-in-out;
 }
